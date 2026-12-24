@@ -1,4 +1,3 @@
-import os
 import pandas as pd
 import streamlit as st
 from model import predict_stress, train_model
@@ -7,9 +6,6 @@ st.set_page_config(
     page_title="Employees stress level",
     layout="wide",
 )
-
-def get_image(local_path: str, fallback_url: str) -> str:
-    return local_path if os.path.exists(local_path) else fallback_url
 
 st.markdown(
     """
@@ -49,10 +45,7 @@ except FileNotFoundError:
     st.stop()
 
 # БОКОВАЯ ПАНЕЛЬ С КОНТРОЛАМИ
-st.sidebar.image(
-    get_image("sidebar.jpg", "https://unsplash.com"),
-    width="stretch",
-)
+st.sidebar.image("sidebar.jpg",width="stretch")
 st.sidebar.header("🎛️ Настройка параметров")
 st.sidebar.write("Перемещайте ползунки — прогноз обновится мгновенно:")
 
@@ -94,7 +87,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# МГНОВЕННЫЙ РАСЧЕТ ПРОГНОЗА ---
+# МГНОВЕННЫЙ РАСЧЕТ ПРОГНОЗА
 stress_num, proba_dict = predict_stress(
     model=model,
     working_hours=working_hours,
@@ -107,22 +100,22 @@ if stress_num in (1, 2):
     level_label = f"{stress_num} из 5 (Низкий)"
     bg_color = "#d4edda"
     text_color = "#155724"
-    status_photo = get_image("low.jpg", "https://unsplash.com")
+    status_photo = "low.jpg"
     advice = "Отличный баланс! Текущий режим работы и сна помогает сохранять спокойствие и продуктивность."
 elif stress_num == 3:
     level_label = f"{stress_num} из 5 (Умеренный)"
     bg_color = "#fff3cd"
     text_color = "#856404"
-    status_photo = get_image("medium.jpg", "https://unsplash.com")
+    status_photo = "medium.jpg"
     advice = "Умеренный уровень стресса. Следите за переработками и регулярно делайте перерывы."
 else:
     level_label = f"{stress_num} из 5 (Высокий)"
     bg_color = "#f8d7da"
     text_color = "#721c24"
-    status_photo = get_image("high.jpg", "https://unsplash.com")
+    status_photo = "high.jpg"
     advice = "Высокий риск выгорания! Рекомендуется снизить рабочую нагрузку и наладить режим сна."
 
-# --- ВКЛАДКИ ---
+# ВКЛАДКИ
 tab1, tab2 = st.tabs(["🔮 Интерактивный прогноз", "📊 Аналитика датасета"])
 
 with tab1:
@@ -173,5 +166,3 @@ with tab2:
 
     with st.expander("Посмотреть первые 10 строк таблицы данных"):
         st.dataframe(df.head(10), width="stretch")
-
-
